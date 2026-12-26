@@ -1,0 +1,200 @@
+[
+  {
+    "kind": "chapter",
+    "group": "第1章 · 電子書章節",
+    "title": "第1章 全科地圖",
+    "filename": "AZ802-第一冊-第1章-全科地圖.pdf",
+    "mime": "application/pdf",
+    "size": 1831464,
+    "enc": "files/file-01.enc"
+  },
+  {
+    "kind": "slide",
+    "group": "第1章 · Slide",
+    "title": "第1章 全科地圖 — Slide",
+    "filename": "AZ802-第一冊-第1章-slide.pdf",
+    "mime": "application/pdf",
+    "size": 1102065,
+    "enc": "files/file-02.enc"
+  },
+  {
+    "kind": "flashcard",
+    "group": "第1章 · 閃卡",
+    "title": "第1章 全科地圖 — 閃卡",
+    "filename": "AZ802-第一冊-第1章-閃卡.pdf",
+    "mime": "application/pdf",
+    "size": 657586,
+    "enc": "files/file-03.enc"
+  },
+  {
+    "kind": "cheatsheet",
+    "group": "第1章 · 速查表",
+    "title": "第1章 全科地圖 — 速查表",
+    "filename": "AZ802-第一冊-第1章-速查表.pdf",
+    "mime": "application/pdf",
+    "size": 227002,
+    "enc": "files/file-04.enc"
+  },
+  {
+    "kind": "mindmap",
+    "group": "第1章 · 思維導圖",
+    "title": "第1章 全科地圖 — 思維導圖",
+    "filename": "AZ802-第一冊-第1章-思維導圖.pdf",
+    "mime": "application/pdf",
+    "size": 111586,
+    "enc": "files/file-05.enc"
+  },
+  {
+    "kind": "chapter",
+    "group": "第2章 · 電子書章節",
+    "title": "第2章 AD DS 身分地基",
+    "filename": "AZ802-第一冊-第2章-ADDS身分地基.pdf",
+    "mime": "application/pdf",
+    "size": 1520559,
+    "enc": "files/file-06.enc"
+  },
+  {
+    "kind": "slide",
+    "group": "第2章 · Slide",
+    "title": "第2章 AD DS 身分地基 — Slide",
+    "filename": "AZ802-第一冊-第2章-slide.pdf",
+    "mime": "application/pdf",
+    "size": 1041105,
+    "enc": "files/file-07.enc"
+  },
+  {
+    "kind": "flashcard",
+    "group": "第2章 · 閃卡",
+    "title": "第2章 AD DS 身分地基 — 閃卡",
+    "filename": "AZ802-第一冊-第2章-閃卡.pdf",
+    "mime": "application/pdf",
+    "size": 628291,
+    "enc": "files/file-08.enc"
+  },
+  {
+    "kind": "cheatsheet",
+    "group": "第2章 · 速查表",
+    "title": "第2章 AD DS 身分地基 — 速查表",
+    "filename": "AZ802-第一冊-第2章-速查表.pdf",
+    "mime": "application/pdf",
+    "size": 201200,
+    "enc": "files/file-09.enc"
+  },
+  {
+    "kind": "mindmap",
+    "group": "第2章 · 思維導圖",
+    "title": "第2章 AD DS 身分地基 — 思維導圖",
+    "filename": "AZ802-第一冊-第2章-思維導圖.pdf",
+    "mime": "application/pdf",
+    "size": 113770,
+    "enc": "files/file-10.enc"
+  },
+  {
+    "kind": "chapter",
+    "group": "第3章 · 電子書章節",
+    "title": "第3章 使用者、群組與 GPO",
+    "filename": "AZ802-第一冊-第3章-使用者群組與GPO.pdf",
+    "mime": "application/pdf",
+    "size": 1093048,
+    "enc": "files/file-11.enc"
+  },
+  {
+    "kind": "slide",
+    "group": "第3章 · Slide",
+    "title": "第3章 使用者、群組與 GPO — Slide",
+    "filename": "AZ802-第一冊-第3章-slide.pdf",
+    "mime": "application/pdf",
+    "size": 1009601,
+    "enc": "files/file-12.enc"
+  },
+  {
+    "kind": "flashcard",
+    "group": "第3章 · 閃卡",
+    "title": "第3章 使用者、群組與 GPO — 閃卡",
+    "filename": "AZ802-第一冊-第3章-閃卡.pdf",
+    "mime": "application/pdf",
+    "size": 618523,
+    "enc": "files/file-13.enc"
+  },
+  {
+    "kind": "cheatsheet",
+    "group": "第3章 · 速查表",
+    "title": "第3章 使用者、群組與 GPO — 速查表",
+    "filename": "AZ802-第一冊-第3章-速查表.pdf",
+    "mime": "application/pdf",
+    "size": 198259,
+    "enc": "files/file-14.enc"
+  },
+  {
+    "kind": "mindmap",
+    "group": "第3章 · 思維導圖",
+    "title": "第3章 使用者、群組與 GPO — 思維導圖",
+    "filename": "AZ802-第一冊-第3章-思維導圖.pdf",
+    "mime": "application/pdf",
+    "size": 117310,
+    "enc": "files/file-15.enc"
+  },
+  {
+    "kind": "chapter",
+    "group": "第4章 · 電子書章節",
+    "title": "第4章 複寫、站點與備份還原",
+    "filename": "AZ802-第一冊-第4章-複寫站點與備份還原.pdf",
+    "mime": "application/pdf",
+    "size": 1162038,
+    "enc": "files/file-16.enc"
+  },
+  {
+    "kind": "slide",
+    "group": "第4章 · Slide",
+    "title": "第4章 複寫、站點與備份還原 — Slide",
+    "filename": "AZ802-第一冊-第4章-slide.pdf",
+    "mime": "application/pdf",
+    "size": 1054115,
+    "enc": "files/file-17.enc"
+  },
+  {
+    "kind": "flashcard",
+    "group": "第4章 · 閃卡",
+    "title": "第4章 複寫、站點與備份還原 — 閃卡",
+    "filename": "AZ802-第一冊-第4章-閃卡.pdf",
+    "mime": "application/pdf",
+    "size": 655197,
+    "enc": "files/file-18.enc"
+  },
+  {
+    "kind": "cheatsheet",
+    "group": "第4章 · 速查表",
+    "title": "第4章 複寫、站點與備份還原 — 速查表",
+    "filename": "AZ802-第一冊-第4章-速查表.pdf",
+    "mime": "application/pdf",
+    "size": 211948,
+    "enc": "files/file-19.enc"
+  },
+  {
+    "kind": "mindmap",
+    "group": "第4章 · 思維導圖",
+    "title": "第4章 複寫、站點與備份還原 — 思維導圖",
+    "filename": "AZ802-第一冊-第4章-思維導圖.pdf",
+    "mime": "application/pdf",
+    "size": 122884,
+    "enc": "files/file-20.enc"
+  },
+  {
+    "kind": "workbook",
+    "group": "溫習工具",
+    "title": "錯題本範本",
+    "filename": "AZ802-錯題本範本.pdf",
+    "mime": "application/pdf",
+    "size": 479833,
+    "enc": "files/file-21.enc"
+  },
+  {
+    "kind": "blueprint",
+    "group": "全書藍圖",
+    "title": "AZ-802 第一冊全書藍圖",
+    "filename": "AZ802-第一冊-全書藍圖.md",
+    "mime": "text/markdown",
+    "size": 6169,
+    "enc": "files/file-22.enc"
+  }
+]

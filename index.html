@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3d3e">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>智閱出版私人書庫</title>
+<style>
+:root{--teal:#0a3d3e;--teal2:#0a6b6b;--orange:#f28c28;--ink:#23302f;--muted:#687775;--bg:#f4f8f7;--card:#fff;--line:#dbe7e4;--bad:#c0392b}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.55}
+header{background:linear-gradient(135deg,var(--teal),var(--teal2));color:#fff;padding:22px 18px 18px}
+header h1{margin:0;font-size:28px}header p{margin:4px 0 0;opacity:.88;font-size:16px}
+main{max-width:860px;margin:0 auto;padding:18px 14px 110px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 0 14px;box-shadow:0 2px 10px rgba(10,61,62,.06)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input[type=password]{width:100%;font-size:20px;padding:14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 18px;background:var(--orange);color:#fff;cursor:pointer;min-height:54px}
+button.secondary{background:var(--teal2)}button:disabled{opacity:.55;cursor:wait}
+.wide{width:100%;margin-top:18px;font-size:20px}
+.err{color:var(--bad);font-weight:700;min-height:28px;margin-top:10px}
+.note{color:var(--muted);font-size:16px}
+.item{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.item h3{margin:0 0 2px;font-size:19px}.item p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;background:#e7f2f0;color:var(--teal);border-radius:999px;padding:2px 10px;font-size:14px;font-weight:700;margin-bottom:6px}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:none;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav button{background:none;color:var(--muted);border-radius:0;min-height:64px;font-size:16px;padding:8px 2px}
+nav button.on{color:var(--teal);box-shadow:inset 0 3px 0 var(--orange)}
+section{display:none}section.on{display:block}
+h2{color:var(--teal);margin:8px 0 14px}
+@media(max-width:560px){.item{align-items:flex-start;flex-direction:column}.item button{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>智閱出版私人書庫</h1><p>SmartRead Publishing · AZ-802 第一冊</p></header>
+<main>
+  <div id="lock" class="card">
+    <h2>雙重密碼開鎖</h2>
+    <p class="note">要輸入兩組不同密碼，兩組都啱先入到同解到檔案。</p>
+    <label for="pw1">第一組密碼</label>
+    <input id="pw1" type="password" autocomplete="current-password">
+    <label for="pw2">第二組密碼</label>
+    <input id="pw2" type="password" autocomplete="current-password">
+    <button id="unlock" class="wide">開鎖入書庫</button>
+    <div id="err" class="err" role="alert"></div>
+  </div>
+
+  <div id="app" hidden>
+    <section id="tab-home" class="on"><h2>書庫</h2><div id="list-home"></div>
+      <div class="card"><span class="tag">未放上公開站</span><h3>個人溫習套裝 EP1–EP20</h3>
+      <p class="note">檔案太大（約 78MB），唔放公開網站，請喺私人書庫空間下載。</p></div>
+    </section>
+    <section id="tab-chapters"><h2>章節</h2><div id="list-chapters"></div></section>
+    <section id="tab-slides"><h2>Slide</h2><div id="list-slides"></div></section>
+    <section id="tab-study"><h2>溫習</h2><div id="list-study"></div></section>
+    <section id="tab-settings"><h2>設定</h2>
+      <div class="card"><h3>保安說明</h3>
+      <p class="note">所有檔案以 AES-GCM 加密存放，入啱雙重密碼先喺你部裝置解密下載；密碼唔會傳送去任何伺服器，亦唔會儲存。</p>
+      <button id="relock" class="secondary wide">鎖返書庫</button></div>
+    </section>
+  </div>
+</main>
+<nav id="tabs">
+  <button data-tab="home" class="on">書庫</button><button data-tab="chapters">章節</button>
+  <button data-tab="slides">Slide</button><button data-tab="study">溫習</button><button data-tab="settings">設定</button>
+</nav>
+<script>
+"use strict";
+const ITER=210000, $=id=>document.getElementById(id);
+let secret=null, catalog=[];
+function b64ToBytes(s){const bin=atob(s.replace(/\s/g,""));const a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return a;}
+async function deriveKey(pw,salt){
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]);
+  return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:ITER,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+}
+async function decryptEnc(text,pw){
+  const raw=b64ToBytes(text), salt=raw.slice(0,16), iv=raw.slice(16,28), data=raw.slice(28);
+  const key=await deriveKey(pw,salt);
+  return crypto.subtle.decrypt({name:"AES-GCM",iv},key,data);
+}
+function fmtSize(n){return n>=1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB";}
+function card(it){
+  const d=document.createElement("div");d.className="card item";
+  const left=document.createElement("div");
+  left.innerHTML='<span class="tag"></span><h3></h3><p></p>';
+  left.querySelector(".tag").textContent=it.group;
+  left.querySelector("h3").textContent=it.title;
+  left.querySelector("p").textContent=it.filename+" · "+fmtSize(it.size);
+  const b=document.createElement("button");b.textContent="解密下載";
+  b.onclick=async()=>{b.disabled=true;b.textContent="解密中…";
+    try{
+      const t=await (await fetch(it.enc,{cache:"no-store"})).text();
+      const plain=await decryptEnc(t,secret);
+      const url=URL.createObjectURL(new Blob([plain],{type:it.mime}));
+      const a=document.createElement("a");a.href=url;a.download=it.filename;a.click();
+      setTimeout(()=>URL.revokeObjectURL(url),4000);b.textContent="解密下載";
+    }catch(e){b.textContent="解密失敗，再試";}finally{b.disabled=false;}};
+  d.append(left,b);return d;
+}
+function render(){
+  const put=(id,items)=>{const el=$(id);el.innerHTML="";items.forEach(it=>el.appendChild(card(it)));};
+  put("list-home",catalog);
+  put("list-chapters",catalog.filter(i=>i.kind==="chapter"||i.kind==="blueprint"));
+  put("list-slides",catalog.filter(i=>i.kind==="slide"));
+  put("list-study",catalog.filter(i=>["flashcard","cheatsheet","mindmap","workbook"].includes(i.kind)));
+}
+let fails=0,idleTimer=null;
+function armIdle(){clearTimeout(idleTimer);idleTimer=setTimeout(()=>location.reload(),15*60*1000);}
+["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{if(secret)armIdle();},{passive:true}));
+$("unlock").onclick=async()=>{
+  const btn=$("unlock");btn.disabled=true;$("err").textContent="";
+  if(fails>=3){const wait=Math.min(60,5*Math.pow(2,fails-3));$("err").textContent="入錯太多次，請等 "+wait+" 秒再試。";await new Promise(r=>setTimeout(r,wait*1000));}
+  const pw=$("pw1").value+"\u0000"+$("pw2").value;
+  try{
+    const t=await (await fetch("files/verifier.enc",{cache:"no-store"})).text();
+    const plain=new TextDecoder().decode(await decryptEnc(t,pw));
+    if(plain!=="SMARTREAD_OK")throw new Error("bad");
+    secret=pw;
+    catalog=await (await fetch("catalog.json",{cache:"no-store"})).json();
+    $("pw1").value="";$("pw2").value="";
+    $("lock").hidden=true;$("app").hidden=false;$("tabs").style.display="grid";
+    fails=0;render();armIdle();
+  }catch(e){fails++;$("err").textContent="密碼唔啱，兩組都要啱先入到。";}
+  finally{btn.disabled=false;}
+};
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#tabs button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="tab-"+b.dataset.tab));
+  window.scrollTo(0,0);
+});
+$("relock").onclick=()=>location.reload();
+</script>
+</body>
+</html>
